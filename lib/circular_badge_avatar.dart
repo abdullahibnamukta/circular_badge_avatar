@@ -1,3 +1,3 @@
-library circular_badge_avatar;
+library;
 
 export 'src/circular_badge_avatar.dart';

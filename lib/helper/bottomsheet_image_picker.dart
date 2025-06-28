@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import 'compress_image.dart';
+
 class BottomSheetImagePicker extends StatefulWidget {
   final Widget? title;
   final String? titleText;
@@ -56,11 +58,16 @@ class _BottomSheetImagePickerState extends State<BottomSheetImagePicker> {
           onTap: () async {
             final XFile? file = await picker.pickImage(source: ImageSource.camera);
             if (file != null) {
-              if (mounted) {
-                Navigator.of(context).pop(file);
+              final compressedImage = await compressImageMb(file, 2);
+              if (compressedImage != null) {
+                if (context.mounted) {
+                  Navigator.of(context).pop(compressedImage);
+                }
+              } else {
+                // showToast('Please pick another image!');
               }
             } else {
-              if (mounted) {
+              if (context.mounted) {
                 Navigator.of(context).pop();
               }
             }
@@ -70,11 +77,16 @@ class _BottomSheetImagePickerState extends State<BottomSheetImagePicker> {
           onTap: () async {
             final XFile? file = await picker.pickImage(source: ImageSource.gallery);
             if (file != null) {
-              if (mounted) {
-                Navigator.of(context).pop(file);
+              final compressedImage = await compressImageMb(file, 2);
+              if (compressedImage != null) {
+                if (context.mounted) {
+                  Navigator.of(context).pop(compressedImage);
+                }
+              } else {
+                // showToast('Please pick another image!');
               }
             } else {
-              if (mounted) {
+              if (context.mounted) {
                 Navigator.of(context).pop();
               }
             }

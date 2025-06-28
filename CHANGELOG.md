@@ -1,10 +1,19 @@
-# Curren version : 0.1.4
+# Curren version : 1.0.0
+* Image picker version updated only
+* Image compresser package added
+* Dialog property names are customizable
+* Custom snackbar merge into one
+
+# Curren version : 0.1.5
+* Image picker version updated only
+
+### Curren version : 0.1.4
 * Image picker version updated
 * Optional perameters are added
 * Null safety updated
 * Flutter version updated
 
-## Curren version : 0.1.3
+### Curren version : 0.1.3
 * Image picker version updated
 * Optional perameters are added
 * Null safety updated

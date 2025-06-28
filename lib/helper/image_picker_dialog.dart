@@ -1,28 +1,43 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import 'compress_image.dart';
+
 class ImagePickerDialogBox extends StatelessWidget {
-  final Widget? title;
-  final String? titleText;
-  final TextStyle? style;
-  final double? titleTextSize;
   const ImagePickerDialogBox({
     super.key,
     this.title,
     this.titleText,
     this.titleTextSize,
-    this.style,
+    this.titleStyle,
+    this.cameraTitleText,
+    this.cameraTextStyle,
+    this.galleryTitleText,
+    this.galleryTextStyle,
+    this.cancelText,
+    this.cancelTextStyle,
   });
+
+  final Widget? title;
+  final String? titleText;
+  final TextStyle? titleStyle;
+  final double? titleTextSize;
+  final String? cameraTitleText;
+  final TextStyle? cameraTextStyle;
+  final String? galleryTitleText;
+  final TextStyle? galleryTextStyle;
+  final String? cancelText;
+  final TextStyle? cancelTextStyle;
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
       actionsPadding: EdgeInsets.zero,
-      title: title 
-      ?? Text(
-        titleText ?? "Please choose your media",
-        style: style ?? const TextStyle(fontSize: 16),
-      ),       
+      title: title ??
+          Text(
+            titleText ?? "Please choose your media",
+            style: titleStyle ?? const TextStyle(fontSize: 16.0),
+          ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -30,13 +45,20 @@ class ImagePickerDialogBox extends StatelessWidget {
             leading: const Icon(
               Icons.camera_alt,
             ),
-            title: const Text("Take a picture"),
+            title: Text(
+              cameraTitleText ?? "Take a picture",
+              style: cameraTextStyle,
+            ),
             onTap: () async {
-              XFile? file =
-                  await ImagePicker().pickImage(source: ImageSource.camera);
+              XFile? file = await ImagePicker().pickImage(source: ImageSource.camera);
               if (file != null) {
-                if (context.mounted) {
-                  Navigator.of(context).pop(file);
+                final compressedImage = await compressImageMb(file, 2);
+                if (compressedImage != null) {
+                  if (context.mounted) {
+                    Navigator.of(context).pop(compressedImage);
+                  }
+                } else {
+                  // showToast('Please pick another image!');
                 }
               } else {
                 if (context.mounted) {
@@ -47,11 +69,15 @@ class ImagePickerDialogBox extends StatelessWidget {
           ),
           ListTile(
             onTap: () async {
-              XFile? file =
-                  await ImagePicker().pickImage(source: ImageSource.gallery);
+              XFile? file = await ImagePicker().pickImage(source: ImageSource.gallery);
               if (file != null) {
-                if (context.mounted) {
-                  Navigator.of(context).pop(file);
+                final compressedImage = await compressImageMb(file, 2);
+                if (compressedImage != null) {
+                  if (context.mounted) {
+                    Navigator.of(context).pop(compressedImage);
+                  }
+                } else {
+                  // showToast('Please pick another image!');
                 }
               } else {
                 if (context.mounted) {
@@ -62,7 +88,7 @@ class ImagePickerDialogBox extends StatelessWidget {
             leading: const Icon(
               Icons.photo,
             ),
-            title: const Text("Choose from gallery"),
+            title: Text(galleryTitleText ?? "Choose from gallery", style: galleryTextStyle),
           ),
         ],
       ),
@@ -72,8 +98,8 @@ class ImagePickerDialogBox extends StatelessWidget {
             Navigator.of(context).pop();
           },
           child: Container(
-            padding: const EdgeInsets.all(14),
-            child: const Text("Cancel"),
+            padding: const EdgeInsets.all(14.0),
+            child: Text(cancelText ?? "Cancel", style: cancelTextStyle),
           ),
         ),
       ],

@@ -78,10 +78,7 @@ class CircularBadgeAvatar extends StatelessWidget {
             fit: StackFit.expand,
             alignment: Alignment.topLeft,
             children: [
-              if (centeralText != null ||
-                  assetImage != null ||
-                  imagePath != null ||
-                  imageString != null)
+              if (centeralText != null || assetImage != null || imagePath != null || imageString != null)
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(
@@ -108,17 +105,13 @@ class CircularBadgeAvatar extends StatelessWidget {
                               )
                             : assetImage != null
                                 ? Image.asset(
-                                    assetImage ??
-                                        "lib/images/user_placeholder.png",
+                                    assetImage ?? "packages/circular_badge_avatar/assets/user_placeholder.png",
+                                    // assetImage ?? "lib/assets/user_placeholder.png",
                                     fit: BoxFit.cover,
                                   )
                                 : Center(
                                     child: Text(
-                                      centeralText
-                                              ?.split(" ")
-                                              .firstOrNull
-                                              ?.substring(0, 2).toUpperCase() ??
-                                          "AI",
+                                      centeralText?.split(" ").firstOrNull?.substring(0, 2).toUpperCase() ?? "AI",
                                       style: TextStyle(
                                         fontSize: centeralTextSize ?? 24.0,
                                         color: centeralTextColor,
@@ -143,12 +136,11 @@ class CircularBadgeAvatar extends StatelessWidget {
                       circleBorderRadius ?? 90,
                     ),
                     child: FadeInImage.assetNetwork(
-                    placeholder: circularPlaceholderImage ??
-                        "assets/images/user_placeholder.png",
-                    image: networkImage ??
-                      'https://raw.githubusercontent.com/muktabd/public-images/main/user_placeholder.png',
+                      placeholder: circularPlaceholderImage ?? "packages/circular_badge_avatar/assets/user_placeholder.png",
+                      // placeholder: circularPlaceholderImage ?? "lib/assets/user_placeholder.png",
+                      image: networkImage ?? 'https://raw.githubusercontent.com/muktabd/public-images/main/user_placeholder.png',
                       fit: BoxFit.cover,
-                    ),                 
+                    ),
                   ),
                 ),
 
@@ -191,4 +183,3 @@ class CircularBadgeAvatar extends StatelessWidget {
     );
   }
 }
- 

@@ -7,7 +7,6 @@ import 'package:circular_badge_avatar/helper/show_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-
 void main() {
   runApp(const MyApp());
 }
@@ -28,26 +27,27 @@ class MyApp extends StatelessWidget {
   }
 }
 
-
 class ExampleScreen extends StatefulWidget {
-  const ExampleScreen({Key? key}) : super(key: key);
+  const ExampleScreen({super.key});
 
   @override
   State<ExampleScreen> createState() => _ExampleScreenState();
 }
 
 class _ExampleScreenState extends State<ExampleScreen> {
-
   /// [Xfile or Conver XFile into a string]
   String? selectedImagePath1;
   XFile? imageSource1;
   XFile? imageSource2;
 
-
+  @override
+  void initState() {
+    super.initState();
+    ToastContext().init(context);
+  }
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text("Circular Badge Examples"),
@@ -60,76 +60,80 @@ class _ExampleScreenState extends State<ExampleScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const SizedBox(height: 20),
-                
+                const SizedBox(height: 20.0),
                 SizedBox(
-                  height: 110,
+                  height: 110.0,
                   child: CircularBadgeAvatar(
-                    iconPosition: 10, // adjust your icon position
+                    iconPosition: 10.0, // adjust your icon position
                     icon: Icons.info_outline, // replace with your favorite icon
-                    iconSize: 15, // resize your icon size
+                    iconSize: 15.0, // resize your icon size
                     centeralText: "Mukta Ahmed",
+
                     /// [if you want to use asset image]
                     // assetImage: "assets/images/asset_image.png",
-                    iconOnTap: (){
-                      showSuccessSnackBar(message: "An example of info circular badge avater", context: context);
+                    iconOnTap: () {
+                      showCustomSnackBar("An example of info circular badge avater", context: context);
                     },
                   ),
                 ),
-                const SizedBox(height: 20),
-                //
+                const SizedBox(height: 20.0),
+
+                ///
 
                 SizedBox(
-                  height: 110,
-                  child: CircularBadgeAvatar(                  
-                    needImagePickerIcon: true, // if you decide not to show the picker icon and user are not able to pick any image [needImagePickerIcon: false]
+                  height: 110.0,
+                  child: CircularBadgeAvatar(
+                    needImagePickerIcon:
+                        true, // if you decide not to show the picker icon and user are not able to pick any image [needImagePickerIcon: false]
                     // it's image as string but actual type if file. So normal asset string will not be used here
                     // image path from firebase, File, XFile path can be used here
-                    imageString: selectedImagePath1, 
-                    iconOnTap: () async { 
+                    imageString: selectedImagePath1,
+                    iconOnTap: () async {
                       final file = await showDialog<XFile>(
                         context: context,
                         builder: (context) {
                           return const ImagePickerDialogBox(
-                            ///title: Text("Pick your"),
-                            //titleText: "Please choose your media",
-                          );
+
+                              ///title: Text("Pick your"),
+                              //titleText: "Please choose your media",
+                              );
                         },
                       );
-                      setState(() {                      
-                        selectedImagePath1 = file!.path; // e.g: you need to set a path
+                      setState(() {
+                        selectedImagePath1 = file?.path; // e.g: you need to set a path
                       });
-                    },  
+                    },
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 20.0),
                 //
 
                 SizedBox(
                   height: 110,
-                  child: CircularBadgeAvatar(                  
+                  child: CircularBadgeAvatar(
                     imagePath: imageSource1, // imagePath only accept XFile
-                    iconOnTap: () async { 
+                    iconOnTap: () async {
                       final file = await showModalBottomSheet<XFile>(
                         context: context,
                         builder: (context) {
                           return const BottomSheetImagePicker(
-                            ///title: Text("Pick your"),
-                            //titleText: "Please choose your media",
-                          );
+
+                              ///title: Text("Pick your"),
+                              //titleText: "Please choose your media",
+                              );
                         },
-                      );                   
-                      setState(() {                      
-                        imageSource1 = file!; // e.g: you need to set a path
+                      );
+                      setState(() {
+                        imageSource1 = file; // e.g: you need to set a path
                       });
-                    },  
+                    },
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 20.0),
                 //
 
                 SizedBox(
-                  height: 110,
+                  height: 110.0,
                   child: CircularBadgeAvatar(
                     // centeralText: "MUKTA AHMED",
                     // needImagePickerIcon: false,
@@ -139,9 +143,10 @@ class _ExampleScreenState extends State<ExampleScreen> {
                     circleBgColor: Colors.red,
                     circleBorderColor: Colors.red,
                     centeralTextColor: Colors.red,
-                    centeralTextSize: 35,
+                    centeralTextSize: 35.0,
                     circleBorderWidth: 5.0,
-                    circleBorderRadius: 90,
+                    circleBorderRadius: 90.0,
+
                     /// you can pass either a text once network image is empty
                     networkImage: "https://cdn.pixabay.com/photo/2023/09/04/06/59/dog-8232158_1280.jpg",
                     //iconPosition: 85.0,
@@ -163,9 +168,9 @@ class _ExampleScreenState extends State<ExampleScreen> {
                         // selectedImagePath1 = file.path;
                         log("Seding a string => $selectedImagePath1");
                         log("Seding a XFile => ${imageSource1?.path}");
-                        if (mounted) {
-                          showSuccessSnackBar(
-                            message: "Image upload successfully!",
+                        if (context.mounted) {
+                          showCustomSnackBar(
+                            "Image upload successfully!",
                             context: context,
                           );
                         }
@@ -177,7 +182,7 @@ class _ExampleScreenState extends State<ExampleScreen> {
                     },
                   ),
                 ),
-                const SizedBox(height: 50),
+                const SizedBox(height: 50.0),
 
                 /// [just a gape]
                 ///

@@ -12,7 +12,7 @@ A useful flutter package to make a cicular avater with with badge or without bad
 ## Getting started
 Just add this in your dependecies 
 ```dart
-circular_badge_avatar: ^0.1.3
+circular_badge_avatar: ^2.0.0
 ```
  
 and import the bellow line where you want to use the Widget
@@ -85,7 +85,7 @@ An example of to show info of a image avater with text or asset image.
         /// [if you want to use asset image]
         // assetImage: "assets/images/asset_image.png",
         iconOnTap: (){
-            showSuccessSnackBar(message: "An example of info circular badge avater", context: context);
+            showCustomSnackBar("An example of info circular badge avater", context: context);
         },
        ),
     ),

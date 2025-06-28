@@ -151,6 +151,6 @@ class ToastWidget extends StatelessWidget {
             color: Colors.transparent,
             child: widget,
           ),
-        ));
+        ),);
   }
 }
