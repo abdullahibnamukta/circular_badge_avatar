@@ -1,6 +1,6 @@
 name: circular_badge_avatar
 description: A useful flutter package to make a cicular avater with badge.
-version: 1.0.0
+version: 2.0.0
 repository: "https://github.com/muktabd/circular_badge_avatar.git"
 homepage: "https://github.com/muktabd/circular_badge_avatar/issues"
 
@@ -13,7 +13,7 @@ dependencies:
     sdk: flutter
 
   flutter_image_compress: ^2.4.0
-  image_picker: ^1.1.2
+  image_picker: ^1.2.1
 
 dev_dependencies:
 
